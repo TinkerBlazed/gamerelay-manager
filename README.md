@@ -28,6 +28,6 @@ No AI account, personal infrastructure, hosted GameRelay service, or subscriptio
 
 Python 3.13, Tkinter, official OCI CLI/SDK. Run the launcher or install dependencies in your own venv, then run `python relay_manager.py`. Use `python relay_manager.py --setup` (or **Configure GameRelay.cmd**) to reconfigure after disabling all active profiles. The local settings folder is not in the repository. Never copy SSH private keys, WireGuard configurations, OCI tokens, real infrastructure settings, or DuckDNS tokens into issues/releases.
 
-Run `python -m unittest -v test_relay test_catalog test_ui test_settings`. Tests simulate cloud and firewall writes; they do **not** contact a live account. Initial checks are on the developers' Windows environment; a clean-account onboarding and actual multiplayer session are release gates. See [ROADMAP.md](ROADMAP.md).
+Run `python -m unittest -v test_relay test_catalog test_ui test_settings`. Tests simulate cloud and firewall writes; they do **not** contact a live account. 23 automated checks passed, including a clean source-archive install into a fresh Python 3.13 virtual environment, dependency consistency check, and real first-run launcher open/cancel. Independent-machine/cloud-account onboarding and actual multiplayer remain release gates. See [ROADMAP.md](ROADMAP.md).
 
 Independent project; not affiliated with Oracle, WireGuard, DuckDNS, or any game vendor.

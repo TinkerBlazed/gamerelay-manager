@@ -6,7 +6,8 @@ if not exist ".venv\Scripts\python.exe" (
   py -3.13 -m venv .venv || (echo Could not create virtual environment. & pause & exit /b 1)
 )
 if not exist ".venv\gamerelay-deps-v1" (
-  ".venv\Scripts\python.exe" -m pip install -r requirements.txt || (echo Dependency installation failed. & pause & exit /b 1)
+  echo Installing GameRelay dependencies. First launch can take a few minutes.
+  ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check --no-compile -r requirements.txt || (echo Dependency installation failed. & pause & exit /b 1)
   echo installed>".venv\gamerelay-deps-v1"
 )
 start "" ".venv\Scripts\pythonw.exe" "%~dp0relay_manager.py" %*

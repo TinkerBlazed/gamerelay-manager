@@ -4,6 +4,7 @@
 - [x] Generic configuration separate from developer deployment, first-run editor, own account DMZ-free game tunnel.
 - [x] Dedicated-VM bootstrap, step-by-step setup, optional DuckDNS update.
 - [x] Single/group profiles and server-offline relay enablement.
+- [x] Extracted source package: fresh venv installation, dependency consistency, 23 regression checks and first-run launcher/cancel.
 - [ ] Clean Windows installation on a separate test device.
 - [ ] Independent OCI account/VM provisioning and end-to-end actual multiplayer connection, including recovery after restart.
 - [ ] Verify cross-machine teardown and documentation with a first-time user.
