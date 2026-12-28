@@ -16,7 +16,8 @@
 - [x] Resume/explicit cleanup of unfinished owned resources, with safe stop on uncertainty; manual setup retained.
 - [x] 42 checks (23 prior, 19 new), synthetic OCI, local secure-storage, recovery and UI tests.
 - [ ] Independent OCI account pilot: real provisioning, Windows service/UAC install, console receipt, TCP/UDP multiplayer, cleanup and cost verification.
-- [ ] Signed binary/installer; additional Windows machines and network/region/capacity scenarios.
+- [x] Per-user Windows x64 installer with Start-menu shortcuts and no cloud writes at install time.
+- [ ] WinGet community catalog acceptance; signed installer; additional Windows machines and network/region/capacity scenarios.
 
 ## Later
 - Evaluate NSG-based design, multiple relay instances, optional allowlisted players and access expiry. No management panels or generalized LAN forwarding.

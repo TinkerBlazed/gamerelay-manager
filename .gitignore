@@ -20,3 +20,4 @@ tokens/
 credentials*
 known_hosts*
 wireguard-private/
+dist/

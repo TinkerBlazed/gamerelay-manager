@@ -6,6 +6,8 @@ Host multiplayer games from your home PC without opening your home router's inbo
 
 ## Start here — first-run wizard (v0.2.0 preview)
 
+**Windows installer:** download the versioned x64 setup executable from [Releases](https://github.com/TinkerBlazed/gamerelay-manager/releases), install for your current Windows user, then open GameRelay Manager from Start. The installer does not create a cloud VM or open ports. The steps below also work from the source ZIP. The WinGet catalog listing is pending acceptance; the package ID will be TinkerBlazed.GameRelayManager.
+
 1. Download/extract the complete source ZIP into a local folder you own and double-click **Start GameRelay.cmd**. Approve installation of Python 3.13 if missing; the launcher installs pinned Oracle CLI/SDK dependencies into its own virtual environment.
 2. The first-run wizard offers official OpenSSH and WireGuard installation if needed. Create your own Oracle account and sign into its home region in the official browser login.
 3. Review the exact home-region E2 micro, Ubuntu 24.04, 50 GB balanced boot volume, dedicated network and public IP plan. The wizard checks visible tenancy-wide compute/storage headroom and stops on missing permission, unavailable capacity or cost uncertainty. This is designed around Always Free allowances, **not a promise of zero charges**, and never substitutes a paid shape.
@@ -32,5 +34,7 @@ No AI account, hosted GameRelay service or subscription is required. The wizard 
 Python 3.13, Tkinter, official OCI CLI/SDK. Run the launcher or install dependencies in your own venv, then run `python relay_manager.py`. Use `python relay_manager.py --setup` (or **Configure GameRelay.cmd**) to reconfigure after disabling all active profiles. The local settings folder is not in the repository. Never copy SSH private keys, WireGuard configurations, OCI tokens, real infrastructure settings, or DuckDNS tokens into issues/releases.
 
 Run `python -m unittest -v test_relay test_catalog test_ui test_settings test_setup_wizard`. Tests simulate cloud and firewall writes; they do **not** contact a live account. Automated checks cover existing mapping logic, the first-run wizard, SDK model requests, simulated lost responses, exact ownership cleanup, cost guards, DPAPI and UI rendering. No live cloud mutation or game mapping was used in the wizard tests. Independent-machine/cloud-account onboarding and actual multiplayer remain release gates. See [ROADMAP.md](ROADMAP.md).
+
+Packaging: see [installer and WinGet workflow](packaging/README.md). Installer is unsigned; verify the published SHA-256, and do not bypass unexpected security warnings. Uninstall does not tear down live cloud resources or delete personal settings; disable forwarding and retire the relay first.
 
 Independent project; not affiliated with Oracle, WireGuard, DuckDNS, or any game vendor.
