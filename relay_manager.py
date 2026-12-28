@@ -1,4 +1,4 @@
-"""GameRelay Manager v0.1. Windows-style UI, reuses the verified relay backend."""
+"""GameRelay Manager v0.2. Windows-style UI, reuses the verified relay backend."""
 import ctypes
 from ctypes import wintypes
 import queue, socket, threading, time, tkinter as tk
@@ -191,7 +191,7 @@ class App(tk.Tk):
     def build_footer(self):
         footer=ttk.Frame(self.body);footer.grid(row=3,column=0,sticky="ew",pady=(12,0));footer.columnconfigure(0,weight=1)
         self.notice=ttk.Label(footer,text="Checking relay state…",style="Footer.TLabel",wraplength=900,justify="left");self.notice.grid(row=0,column=0,sticky="ew")
-        self.last=ttk.Label(footer,text="v0.1",style="Footer.TLabel");self.last.grid(row=0,column=1,sticky="e",padx=(12,0))
+        self.last=ttk.Label(footer,text="v0.2",style="Footer.TLabel");self.last.grid(row=0,column=1,sticky="e",padx=(12,0))
         self.progress=ttk.Progressbar(footer,mode="indeterminate",length=160)
     def resize(self,event):
         if event.widget is self:self.after_idle(self.layout)

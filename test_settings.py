@@ -59,7 +59,7 @@ class SetupTests(unittest.TestCase):
             root.after(3000,root.destroy)
             return root
         with patch.object(cfg,"FILE",target),patch.object(cfg,"DATA",target.parent),patch.object(cfg.tk,"Tk",side_effect=make_root):
-            result=cfg.load_or_setup()
+            result=cfg.load_or_setup(manual=True)
         self.assertFalse(errors,errors)
         self.assertEqual(result,self.values)
         self.assertTrue(target.exists())

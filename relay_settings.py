@@ -32,7 +32,12 @@ def validate(values):
         if not path.is_absolute() or not path.is_file(): raise ValueError("Choose your existing "+key.replace("_"," ")+" file.")
         if any(c in str(path) for c in ('"','\n','\r')):raise ValueError("Invalid file path.")
         paths[key]=str(path.resolve())
-    return dict(public_ip=str(ip),join_host=host,region=region,security_list=sl,security_name=name,**paths)
+    result=dict(public_ip=str(ip),join_host=host,region=region,security_list=sl,security_name=name,**paths)
+    tenancy=values.get("tenancy","")
+    if tenancy:
+        if not isinstance(tenancy,str) or not re.fullmatch(r"ocid1\.tenancy\.oc1\.\.[a-z0-9]+",tenancy):raise ValueError("Invalid Oracle tenancy identity.")
+        result["tenancy"]=tenancy
+    return result
 
 def load():
     return validate(json.loads(FILE.read_text(encoding="utf-8")))
@@ -84,7 +89,7 @@ def can_reconfigure(existing):
     if any((r.description or "").startswith("grmgr:") for r in c.cloud_rules(client).data.ingress_security_rules):
         raise RuntimeError("Remove remaining GameRelay cloud rules before reconfiguring.")
 
-def load_or_setup(force=False):
+def load_or_setup(force=False,manual=False):
     existing={}
     if FILE.exists():
         try:
@@ -95,6 +100,10 @@ def load_or_setup(force=False):
             # Do not lose the original target if it cannot be verified.
             messagebox.showerror("GameRelay setup","Existing settings could not be safely changed. Reconnect the original relay and disable all profiles first. See SETUP.html for recovery.")
             return None
+    if not FILE.exists() and not manual:
+        from relay_wizard import run, MANUAL
+        result=run()
+        if result is not MANUAL:return result
     root=tk.Tk();root.title("GameRelay Manager - first-run setup");root.geometry("750x715");root.minsize(710,680)
     style=ttk.Style(root)
     if "vista" in style.theme_names():style.theme_use("vista")

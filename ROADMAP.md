@@ -9,10 +9,14 @@
 - [ ] Independent OCI account/VM provisioning and end-to-end actual multiplayer connection, including recovery after restart.
 - [ ] Verify cross-machine teardown and documentation with a first-time user.
 
-## 0.2: onboarding polish
-- Guided progress/checkpoints, better connectivity diagnostics, downloadable signed installer or portable package, explicit account/region identity and dedicated subnet verification.
-- Cost visibility and backup/rollback flows; no automatic paid resource creation.
-- Automated test evidence for independent VM bootstrap and real TCP/UDP games.
+## 0.2: first-run setup wizard
+- [x] Python launcher and optional official prerequisite installation; guided home-region browser auth and cost review.
+- [x] Tagged OCI provisioning with journaled IDs/retry tokens, fixed free-eligible shape/boot size, ownership and topology checks.
+- [x] Automated cloud-init bootstrap, authenticated console key receipt, pinned SSH, DPAPI-protected Windows tunnel, recent handshake check and optional DuckDNS.
+- [x] Resume/explicit cleanup of unfinished owned resources, with safe stop on uncertainty; manual setup retained.
+- [x] 42 checks (23 prior, 19 new), synthetic OCI, local secure-storage, recovery and UI tests.
+- [ ] Independent OCI account pilot: real provisioning, Windows service/UAC install, console receipt, TCP/UDP multiplayer, cleanup and cost verification.
+- [ ] Signed binary/installer; additional Windows machines and network/region/capacity scenarios.
 
 ## Later
 - Evaluate NSG-based design, multiple relay instances, optional allowlisted players and access expiry. No management panels or generalized LAN forwarding.

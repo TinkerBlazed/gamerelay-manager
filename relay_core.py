@@ -10,14 +10,14 @@ HOME = Path.home()
 DATA = Path(os.environ.get("LOCALAPPDATA",str(HOME / ".local" / "share"))) / "GameRelayManager"
 TUNNEL_PC = "10.77.88.2"
 TUNNEL_VM = "10.77.88.1"
-PUBLIC_IP = JOIN_HOST = SECURITY_LIST = SECURITY_NAME = REGION = ""
+PUBLIC_IP = JOIN_HOST = SECURITY_LIST = SECURITY_NAME = REGION = TENANCY = ""
 CONFIG = DATA / "oracle-session" / "config"
 PROFILE = "GAMERELAY"
 OCI_CLI = Path(sys.executable)
 SSH = []
 
 def configure(settings):
-    global PUBLIC_IP,JOIN_HOST,SECURITY_LIST,SECURITY_NAME,REGION,SSH
+    global PUBLIC_IP,JOIN_HOST,SECURITY_LIST,SECURITY_NAME,REGION,TENANCY,SSH
     from relay_settings import validate
     cfg=validate(settings)
     PUBLIC_IP=cfg["public_ip"]
@@ -25,7 +25,8 @@ def configure(settings):
     SECURITY_LIST=cfg["security_list"]
     SECURITY_NAME=cfg["security_name"]
     REGION=cfg["region"]
-    SSH=["ssh.exe","-i",cfg["ssh_key"],"-o","IdentitiesOnly=yes","-o","BatchMode=yes","-o","UserKnownHostsFile="+cfg["known_hosts"],"-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=8","ubuntu@"+PUBLIC_IP]
+    TENANCY=cfg.get("tenancy","")
+    SSH=["ssh.exe","-i",cfg["ssh_key"],"-o","IdentitiesOnly=yes","-o","BatchMode=yes","-o",'UserKnownHostsFile="'+cfg["known_hosts"]+'"',"-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=8","ubuntu@"+PUBLIC_IP]
 
 BLOCKED = {2049,2375,2376,3306,3389,5432,5678,5900,5985,5986,6379,6443,8443,9200,27017,51820}
 CREATE_NO_WINDOW = getattr(subprocess,"CREATE_NO_WINDOW",0)
@@ -81,6 +82,7 @@ def cloud_client():
     if not CONFIG.exists(): raise RuntimeError("Oracle sign-in required. Connect Oracle first.")
     cfg=oci.config.from_file(str(CONFIG),PROFILE)
     if cfg.get("region")!=REGION: raise RuntimeError("Wrong Oracle region.")
+    if TENANCY and cfg.get("tenancy")!=TENANCY: raise RuntimeError("Wrong Oracle tenancy.")
     token_file=cfg.get("security_token_file")
     if not token_file: raise RuntimeError("Expected a short-lived OCI session token.")
     token=Path(token_file).read_text().strip()
@@ -197,10 +199,13 @@ def disable_profile(p):
     if failures: return "Attention: "+"; ".join(failures)
     return "Disabled. VM forwarding, OCI ingress and Windows rule removed."
 
-def login():
+def login(region=None,auto_browser=False):
     if not OCI_CLI.exists(): raise RuntimeError("OCI CLI was not found.")
     # Credentials are handled by Oracle's standard browser login. No token copied to app logs.
     CONFIG.parent.mkdir(parents=True,exist_ok=True)
-    command=[str(OCI_CLI.with_name("python.exe")),str(ROOT/"login_cli.py"),"session","authenticate","--region",REGION,"--profile-name",PROFILE,"--config-location",str(CONFIG),"--token-location",str(CONFIG.parent/"tokens"),"--session-expiration-in-minutes","60"]
-    return subprocess.Popen(command,creationflags=subprocess.CREATE_NEW_CONSOLE)
+    command=[str(OCI_CLI.with_name("python.exe")),str(ROOT/"login_cli.py"),"session","authenticate","--region",region or REGION,"--profile-name",PROFILE,"--config-location",str(CONFIG),"--token-location",str(CONFIG.parent/"tokens"),"--session-expiration-in-minutes","60"]
+    env=os.environ.copy()
+    if auto_browser:env["GAMERELAY_OPEN_LOGIN_BROWSER"]="1"
+    else:env.pop("GAMERELAY_OPEN_LOGIN_BROWSER",None)
+    return subprocess.Popen(command,creationflags=subprocess.CREATE_NEW_CONSOLE,env=env)
 

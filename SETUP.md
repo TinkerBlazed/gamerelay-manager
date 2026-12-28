@@ -2,6 +2,21 @@
 
 This preview targets a fresh, dedicated Ubuntu 24.04 Oracle VM and one Windows PC. Do not use an existing shared VM, security list, router, or corporate network. No public game ports open until you explicitly enable them.
 
+## Recommended: guided first-run setup
+
+Open **Start GameRelay.cmd** from the extracted folder. If Python is missing, the launcher offers its official WinGet package. The wizard offers official Windows OpenSSH Client and WireGuard installation. You only need an Oracle account in its home region and, optionally, a DuckDNS account. Complete any account verification and UAC prompts yourself.
+
+- **Connect:** select your Oracle home region, complete the official browser login, and review the detected public IPv4. Keep your current network/VPN consistent during setup.
+- **Review:** the wizard uses only VM.Standard.E2.1.Micro with an official Ubuntu 24.04 image, one 50 GB balanced boot volume, one ephemeral IPv4 and a dedicated VCN/subnet. It checks visible home-region allocations and requires your approval. Oracle's [Always Free terms](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) explain allowances and conditions. Charges or capacity cannot be guaranteed; inspect your account before approving and do not continue if you cannot accept the plan. It will not substitute a paid shape.
+- **Create:** the wizard makes the isolated network and VM, generates local SSH/WireGuard keys, installs the Linux relay automatically through OCI cloud-init, obtains public keys from an authenticated instance console history and pins SSH. It configures the Windows tunnel with a DPAPI-protected file and verifies a recent handshake; no game ports open.
+- **Finish:** optionally use your DuckDNS account to register a hostname and update it once. Open the manager; manually enable only the games you intend to expose.
+- **Resume:** if interrupted, reconnect to the original Oracle account/home region and choose Resume saved setup. Do not delete the local journal or keys; it retains the exact IDs and retry tokens. A changed public IP, account, resource ownership or expired uncertain creation pauses safely. If free capacity is unavailable, stop; the wizard does not create a paid alternative.
+- **Cleanup:** for an unfinished setup, explicitly approve cleanup of its own tunnel, VM, boot volume and tagged dedicated network. It checks exact ownership and refuses uncertain outcomes. Local journal/key history remains restricted on your machine. If a step cannot be reconciled, use the Oracle console to verify resources; don't create a second relay blindly. For a finished setup, use the normal disable/retire workflow below.
+
+The wizard is a developer preview. The real-account cloud and client pilot is not yet complete; do not assume it has been end-to-end proven. Manual setup remains available when no setup is pending.
+
+## Manual setup reference
+
 ## 1. Prepare Windows
 
 Install Python 3.13 with launcher from https://www.python.org/downloads/ and WireGuard from https://www.wireguard.com/install/. Windows Settings > Optional Features > OpenSSH Client must be installed (check `ssh -V`). From PowerShell create a dedicated SSH key; choose a passphrase if desired. If using a passphrase, load it in your local SSH agent for non-interactive operation.
@@ -80,4 +95,4 @@ Disable each profile when finished; closing the window is not equivalent. Verify
 
 To retire the project, disable profiles first; verify no tagged OCI rules remain, deactivate/remove your gamerelay tunnel in Windows, and delete the dedicated VM/network resources in your own OCI console only after verifying there are no other workloads. Oracle may continue to bill resources left allocated. Delete the DuckDNS subdomain only if you no longer need it. Local app config is under %LOCALAPPDATA%\GameRelayManager; remove it only after completing cleanup. Never delete your personal SSH key or unrelated cloud resources.
 
-The preview intentionally requires user decisions for cost, cloud network creation, authentication and public ports. No AI required.
+The guided wizard automates initial infrastructure creation after owner approval; the manual reference is for advanced or recovery use. No AI required.
